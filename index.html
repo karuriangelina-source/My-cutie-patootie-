@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Des 🖤</title>
+
+<style>
+:root{
+  --bg:#0d0b10;
+  --card:#15121c;
+  --accent:#7b4cff;
+  --soft:#b9a7ff;
+  --text:#f2f2f2;
+}
+
+body{
+  margin:0;
+  font-family:"Comic Sans MS", cursive;
+  background:var(--bg);
+  color:var(--text);
+  text-align:center;
+}
+
+.hidden{display:none}
+
+.container{
+  background:var(--card);
+  margin:40px auto;
+  padding:30px;
+  border-radius:24px;
+  max-width:420px;
+  box-shadow:0 0 40px rgba(123,76,255,.25);
+}
+
+button{
+  padding:14px 28px;
+  border-radius:16px;
+  border:none;
+  font-size:16px;
+  cursor:pointer;
+}
+
+#startBtn,#yes{
+  background:var(--accent);
+  color:white;
+}
+
+#no{
+  background:#2a2436;
+  color:var(--soft);
+  position:relative;
+}
+
+.buttons{margin-top:20px}
+
+#popup{
+  margin-top:18px;
+  color:var(--soft);
+  min-height:60px;
+}
+
+.no-img{
+  width:120px;
+  margin-top:10px;
+}
+
+.from{
+  margin-top:30px;
+  font-size:14px;
+  opacity:.9;
+}
+</style>
+</head>
+
+<body>
+
+<!-- AUDIO PLACEHOLDER (plays after click) -->
+<audio id="music" loop>
+  <source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA=">
+</audio>
+
+<!-- INTRO -->
+<div id="intro" class="container">
+  <!-- SVG recreating your "May I disturb you" image -->
+  <svg width="220" viewBox="0 0 300 300">
+    <text x="150" y="35" text-anchor="middle" fill="#fff" font-size="20">
+      May I disturb you
+    </text>
+    <circle cx="150" cy="150" r="90" fill="none" stroke="#fff" stroke-width="6"/>
+    <circle cx="120" cy="140" r="18" fill="#fff"/>
+    <circle cx="180" cy="140" r="18" fill="#fff"/>
+    <circle cx="125" cy="140" r="8" fill="#000"/>
+    <circle cx="185" cy="140" r="8" fill="#000"/>
+    <path d="M145 165 q5 8 10 0" stroke="#fff" stroke-width="4" fill="none"/>
+  </svg>
+
+  <br><br>
+  <button id="startBtn" onclick="start()">Click to start</button>
+</div>
+
+<!-- MAIN -->
+<div id="main" class="container hidden">
+  <h2>Des, will you be my Valentine? 🖤</h2>
+
+  <div class="buttons">
+    <button id="yes" onclick="yesClicked()">Yes</button>
+    <button id="no" onmouseover="moveNo()">No</button>
+  </div>
+
+  <div id="popup"></div>
+
+  <p class="from">
+    🧸🍟<br>
+    I love you just the way I love my fries<br>
+    <b>From Samosa 😝</b>
+  </p>
+</div>
+
+<script>
+function start(){
+  intro.classList.add("hidden");
+  main.classList.remove("hidden");
+  music.play();
+}
+
+function moveNo(){
+  const x=Math.random()*200-100;
+  const y=Math.random()*200-100;
+  no.style.transform=`translate(${x}px,${y}px)`;
+
+  popup.innerHTML=`
+    <div>Choose wisely 👀</div>
+    <!-- SVG recreating the NO image -->
+    <svg class="no-img" viewBox="0 0 200 200">
+      <path d="M60 40
+               q-40 40 0 120
+               q40 40 60 0
+               q10-40-20-60
+               q-20-20-40-60"
+            fill="none" stroke="#fff" stroke-width="6"/>
+      <circle cx="80" cy="80" r="4" fill="#fff"/>
+      <circle cx="100" cy="80" r="4" fill="#fff"/>
+      <line x1="70" y1="95" x2="105" y2="95" stroke="#fff" stroke-width="4"/>
+    </svg>
+  `;
+}
+
+function yesClicked(){
+  document.body.innerHTML=`
+    <div class="container">
+      <h1>YAYYYY 🎉🖤</h1>
+      <h2>You’re officially my Valentine 😍</h2>
+      <div style="font-size:40px">🎊🎉🎊🎉🎊</div>
+      <p>From Samosa 🧸🍟</p>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
